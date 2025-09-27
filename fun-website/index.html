@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yusuf's Fun Page</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Courier New', Courier, monospace;
+      background: linear-gradient(120deg, #a1c4fd, #c2e9fb);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      text-align: center;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      color: #555;
+      font-style: italic;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 10px;
+      background: #ffb347;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    #message {
+      margin-top: 30px;
+      font-size: 1.5rem;
+      color: #555;
+      white-space: pre-wrap;
+    }
+
+    .shape {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: float 5s infinite linear;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) translateX(0); }
+      50% { transform: translateY(-200px) translateX(100px); }
+      100% { transform: translateY(0) translateX(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Welcome to Yusuf's Page!</h1>
+  <h2>Explore, Have Fun, and Enjoy!</h2>
+  <button onclick="showMessage()">Click for a Surprise 🎉</button>
+  <div id="message"></div>
+
+  <script>
+    // Floating shapes
+    for (let i = 0; i < 20; i++) {
+      const shape = document.createElement('div');
+      shape.className = 'shape';
+      shape.style.background = `hsl(${Math.random()*360}, 70%, 60%)`;
+      shape.style.width = shape.style.height = `${10 + Math.random()*30}px`;
+      shape.style.left = `${Math.random()*100}%`;
+      shape.style.top = `${Math.random()*100}%`;
+      shape.style.animationDuration = `${3 + Math.random()*5}s`;
+      document.body.appendChild(shape);
+    }
+
+    // Typewriter message
+    const messageText = "Hey there! 😎\nWelcome to my fun little page.\nFeel free to explore, click buttons, and enjoy the colors!\nHave a great time!";
+    const messageElement = document.getElementById('message');
+    let i = 0;
+
+    function typeWriter() {
+      if (i < messageText.length) {
+        messageElement.innerHTML += messageText.charAt(i);
+        i++;
+        setTimeout(typeWriter, 50);
+      }
+    }
+
+    function showMessage() {
+      messageElement.innerHTML = '';
+      i = 0;
+      typeWriter();
+    }
+  </script>
+
+</body>
+</html>
